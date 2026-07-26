@@ -1,0 +1,101 @@
+begin
+
+    input s1
+    input s2
+
+    set negative = false
+
+    if s1 starts with "-" and s2 does not start with "-" then
+        set negative = true
+
+    else if s1 does not start with "-" and s2 starts with "-" then
+        set negative = true
+    end if
+
+
+    if s1 starts with "-" then
+        remove the first character from s1
+    end if
+
+    if s2 starts with "-" then
+        remove the first character from s2
+    end if
+
+
+    remove leading zeros from s1
+    remove leading zeros from s2
+
+    if s1 is empty or s1 contains only zeros then
+        set s1 = "0"
+    end if
+
+    if s2 is empty or s2 contains only zeros then
+        set s2 = "0"
+    end if
+
+
+    if s1 = "0" or s2 = "0" then
+        display "0"
+        stop
+    end if
+
+
+    set n1 = length of s1
+    set n2 = length of s2
+
+    create result array of size n1 + n2
+    set every value in result to 0
+
+
+    for i = n1 - 1 down to 0
+
+        set digit1 = numeric value of s1[i]
+
+        for j = n2 - 1 down to 0
+
+            set digit2 = numeric value of s2[j]
+
+            set product = digit1 * digit2
+
+            set position = i + j + 1
+
+            result[position] = result[position] + product
+
+        end for
+
+    end for
+
+
+    for k = n1 + n2 - 1 down to 1
+
+        set carry = result[k] div 10
+        result[k] = result[k] mod 10
+        result[k - 1] = result[k - 1] + carry
+
+    end for
+
+
+    set answer = ""
+    set startfound = false
+
+    for k = 0 to n1 + n2 - 1
+
+        if result[k] is not 0 then
+            set startfound = true
+        end if
+
+        if startfound = true then
+            append result[k] to answer
+        end if
+
+    end for
+
+
+    if negative = true then
+        set answer = "-" followed by answer
+    end if
+
+    display answer
+
+end
+`

@@ -1,0 +1,32 @@
+begin
+
+    input n
+    input array arr
+
+    set repeating = 0
+    set missing = 0
+
+    for number = 1 to n
+
+        set count = 0
+
+        for index = 0 to n - 1
+
+            if arr[index] = number then
+                count = count + 1
+            end if
+
+        end for
+
+        if count = 2 then
+            repeating = number
+
+        else if count = 0 then
+            missing = number
+        end if
+
+    end for
+
+    display repeating, missing
+
+end
